@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoryDora · Keymap Reference</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2f0e9;
+      --card: #faf9f5;
+      --ink: #20292e;
+      --muted: #737a78;
+      --line: #d6d8d0;
+      --key: #253138;
+      --key-text: #f5f2ea;
+      --key-sub: #c7d0ce;
+      --everyday: #d88972;
+      --apps: #86a9b2;
+      --code: #a4b294;
+      --numpad: #c1a386;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1400px; margin: auto; padding: 52px; }
+    .eyebrow, .meta, .legend, .footer, .shortcut {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 18px;
+      color: var(--muted); font-size: 12px; letter-spacing: 1.5px;
+    }
+    .eyebrow::before { content: ""; width: 70px; height: 3px; background: var(--everyday); }
+    header {
+      display: flex; justify-content: space-between; align-items: end;
+      gap: 40px; padding: 25px 0 34px; border-bottom: 1px solid var(--line);
+    }
+    h1 { margin: 0; font-size: 74px; line-height: 1; letter-spacing: -4px; font-weight: 650; }
+    .subtitle { margin: 17px 0 0; color: var(--muted); font-size: 18px; }
+    .knob-note { display: flex; align-items: center; gap: 16px; padding-bottom: 5px; }
+    .knob {
+      width: 48px; height: 48px; border: 7px solid var(--card); border-radius: 50%;
+      background: var(--key); box-shadow: 0 0 0 1px #c4c8c1;
+      position: relative; flex: none;
+    }
+    .knob::after { content: ""; position: absolute; width: 2px; height: 7px; background: white; top: 3px; left: 14px; }
+    .knob-note strong { display: block; font-size: 16px; font-weight: 600; }
+    .knob-note small { display: block; margin-top: 5px; color: var(--muted); font: 12px "SFMono-Regular", Consolas, monospace; }
+    .layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin: 34px 0; }
+    .layer {
+      --accent: var(--everyday);
+      padding: 25px; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--card); box-shadow: 0 4px 12px #20292e05;
+      break-inside: avoid;
+    }
+    .layer.apps { --accent: var(--apps); }
+    .layer.code { --accent: var(--code); }
+    .layer.numpad { --accent: var(--numpad); }
+    .layer-header { display: flex; align-items: center; gap: 13px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .number { background: var(--accent); border-radius: 7px; padding: 7px 10px; font: 13px "SFMono-Regular", Consolas, monospace; }
+    h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
+    .meta { margin-left: auto; color: var(--muted); font-size: 10px; letter-spacing: 0.4px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; padding-top: 23px; }
+    .key {
+      min-height: 99px; padding: 17px 15px;
+      border: 1px solid #536269; border-radius: 13px;
+      background: linear-gradient(135deg, #334249, var(--key));
+      box-shadow: 0 4px 0 #172126, 0 7px 10px #17212616;
+      color: var(--key-text); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .action { font-size: 16px; font-weight: 600; line-height: 1.2; }
+    .shortcut { color: var(--key-sub); font-size: 12px; line-height: 1.35; margin-top: 15px; white-space: nowrap; }
+    .numpad .key { min-height: 92px; }
+    .numpad .action { font-size: 32px; font-weight: 500; }
+    .footer {
+      display: flex; justify-content: space-between; gap: 20px;
+      border-top: 1px solid var(--line); padding-top: 25px;
+      color: var(--muted); font-size: 11px; line-height: 1.7;
+    }
+    .print-note { margin: 24px 0 0; text-align: center; color: var(--muted); font-size: 12px; }
+    @media (max-width: 900px) {
+      main { padding: 30px 22px; }
+      header { align-items: start; flex-direction: column; }
+      .layers { grid-template-columns: 1fr; }
+    }
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      :root { --paper: white; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      main { max-width: none; padding: 0; }
+      .eyebrow { font-size: 8px; gap: 10px; }
+      .eyebrow::before { width: 45px; height: 2px; }
+      header { padding: 10px 0 15px; gap: 12px; }
+      h1 { font-size: 43px; letter-spacing: -2px; }
+      .subtitle { font-size: 11px; margin-top: 8px; }
+      .knob { width: 31px; height: 31px; border-width: 5px; }
+      .knob::after { height: 5px; top: 2px; left: 8px; }
+      .knob-note { gap: 10px; padding: 0; }
+      .knob-note strong { font-size: 11px; }
+      .knob-note small { font-size: 8px; margin-top: 2px; }
+      .layers { gap: 13px; margin: 16px 0; }
+      .layer { padding: 13px; border-radius: 12px; box-shadow: none; }
+      .layer-header { gap: 9px; padding-bottom: 10px; }
+      .number { font-size: 9px; padding: 4px 7px; border-radius: 5px; }
+      h2 { font-size: 16px; }
+      .meta { font-size: 7px; }
+      .grid { gap: 8px; padding-top: 12px; }
+      .key { min-height: 63px; padding: 10px 9px; border-radius: 8px; box-shadow: 0 2px 0 #172126; }
+      .action { font-size: 11px; }
+      .shortcut { font-size: 9px; margin-top: 7px; }
+      .numpad .key { min-height: 60px; }
+      .numpad .action { font-size: 24px; }
+      .footer { padding-top: 12px; font-size: 8px; }
+      .print-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">PERSONAL CONTROL SURFACE</div>
+  <header>
+    <div>
+      <h1>CoryDora.</h1>
+      <p class="subtitle">Four layers. Thirty-six keys. One small control surface.</p>
+    </div>
+    <div class="knob-note">
+      <div class="knob" aria-hidden="true"></div>
+      <div><strong>Knob click</strong><small>cycles layers 0 → 3</small></div>
+    </div>
+  </header>
+
+  <div class="layers">
+    <section class="layer">
+      <div class="layer-header"><span class="number">00</span><h2>Everyday</h2><span class="meta">COMMUNICATION + MEDIA</span></div>
+      <div class="grid">
+        <div class="key"><span class="action">Zoom audio</span><span class="shortcut">⌘ ⇧ A</span></div>
+        <div class="key"><span class="action">Clipboard</span><span class="shortcut">⌘ ⇧ C</span></div>
+        <div class="key"><span class="action">iTerm</span><span class="shortcut">F10</span></div>
+        <div class="key"><span class="action">Emoji picker</span><span class="shortcut">⌃ ⌘ Space</span></div>
+        <div class="key"><span class="action">Play / Pause</span><span class="shortcut">MEDIA</span></div>
+        <div class="key"><span class="action">Mute</span><span class="shortcut">MEDIA</span></div>
+        <div class="key"><span class="action">Previous</span><span class="shortcut">MEDIA TRACK</span></div>
+        <div class="key"><span class="action">Next</span><span class="shortcut">MEDIA TRACK</span></div>
+        <div class="key"><span class="action">Enter</span><span class="shortcut">↵</span></div>
+      </div>
+    </section>
+
+    <section class="layer apps">
+      <div class="layer-header"><span class="number">01</span><h2>Apps</h2><span class="meta">LAUNCH + EDIT</span></div>
+      <div class="grid">
+        <div class="key"><span class="action">OpenCode</span><span class="shortcut">⌃ ⌥ ⌘ O</span></div>
+        <div class="key"><span class="action">Claude</span><span class="shortcut">⌃ ⌥ ⌘ C</span></div>
+        <div class="key"><span class="action">Raycast</span><span class="shortcut">⌘ Space</span></div>
+        <div class="key"><span class="action">VSCode recent</span><span class="shortcut">⌥ C</span></div>
+        <div class="key"><span class="action">Copy</span><span class="shortcut">⌘ C</span></div>
+        <div class="key"><span class="action">Paste</span><span class="shortcut">⌘ V</span></div>
+        <div class="key"><span class="action">Undo</span><span class="shortcut">⌘ Z</span></div>
+        <div class="key"><span class="action">Redo</span><span class="shortcut">⌘ ⇧ Z</span></div>
+        <div class="key"><span class="action">Enter</span><span class="shortcut">↵</span></div>
+      </div>
+    </section>
+
+    <section class="layer code">
+      <div class="layer-header"><span class="number">02</span><h2>VSCode / Editing</h2><span class="meta">NAVIGATE + CREATE</span></div>
+      <div class="grid">
+        <div class="key"><span class="action">Back</span><span class="shortcut">⌃ −</span></div>
+        <div class="key"><span class="action">Forward</span><span class="shortcut">⌃ =</span></div>
+        <div class="key"><span class="action">Commands</span><span class="shortcut">⇧ ⌘ P</span></div>
+        <div class="key"><span class="action">Quick Open</span><span class="shortcut">⌘ P</span></div>
+        <div class="key"><span class="action">Sidebar</span><span class="shortcut">⌘ B</span></div>
+        <div class="key"><span class="action">Panel</span><span class="shortcut">⌘ J</span></div>
+        <div class="key"><span class="action">Global Search</span><span class="shortcut">⇧ ⌘ F</span></div>
+        <div class="key"><span class="action">Source Control</span><span class="shortcut">⇧ ⌘ G</span></div>
+        <div class="key"><span class="action">Format Doc</span><span class="shortcut">⌃ ⇧ I</span></div>
+      </div>
+    </section>
+
+    <section class="layer numpad">
+      <div class="layer-header"><span class="number">03</span><h2>Numpad</h2><span class="meta">DEDICATED NUMPAD KEYS</span></div>
+      <div class="grid">
+        <div class="key"><span class="action">7</span></div><div class="key"><span class="action">8</span></div><div class="key"><span class="action">9</span></div>
+        <div class="key"><span class="action">4</span></div><div class="key"><span class="action">5</span></div><div class="key"><span class="action">6</span></div>
+        <div class="key"><span class="action">1</span></div><div class="key"><span class="action">2</span></div><div class="key"><span class="action">3</span></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <span>⌘ COMMAND &nbsp; ⇧ SHIFT &nbsp; ⌃ CONTROL &nbsp; ⌥ OPTION</span>
+    <span>CORYDORA / 3 × 3 MACROPAD</span>
+  </footer>
+  <p class="print-note">Use your browser’s Print command, then choose “Save as PDF”.</p>
+</main>
+</body>
+</html>
